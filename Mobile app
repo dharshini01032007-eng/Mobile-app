@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Priya's Cart Store</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f1f3f6;
+}
+
+/* HEADER */
+header{
+    background:#2874f0;
+    color:white;
+    padding:12px 30px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.search-box input{
+    width:350px;
+    padding:8px;
+    border:none;
+    border-radius:3px;
+}
+
+.cart-top{
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* PRODUCTS */
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.product{
+    background:white;
+    padding:10px;
+    border-radius:6px;
+    transition:0.3s;
+}
+
+.product:hover{
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+.product img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.title{
+    font-size:15px;
+    margin:8px 0;
+}
+
+.price{
+    color:green;
+    font-weight:bold;
+}
+
+button{
+    width:100%;
+    padding:7px;
+    margin-top:5px;
+    border:none;
+    cursor:pointer;
+    border-radius:3px;
+}
+
+.cart-btn{
+    background:#ff9f00;
+    color:white;
+}
+
+.buy-btn{
+    background:#fb641b;
+    color:white;
+}
+
+/* CART PAGE */
+#cartPage, #orderPage{
+    display:none;
+    padding:20px;
+}
+
+.cart-item{
+    background:white;
+    padding:10px;
+    margin:10px 0;
+    display:flex;
+    align-items:center;
+}
+
+.cart-item img{
+    width:80px;
+    height:80px;
+    object-fit:cover;
+    margin-right:15px;
+}
+
+input, textarea{
+    width:300px;
+    padding:8px;
+    margin:8px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Priya's Cart Store</div>
+<div class="search-box">
+<input type="text" placeholder="Search for products...">
+</div>
+<div class="cart-top" onclick="showCart()">🛒 Cart</div>
+</header>
+
+<!-- HOME -->
+<div class="container" id="home">
+
+<!-- MANY PRODUCTS -->
+
+<script>
+const products = [
+{name:"White Sneakers",price:2499,img:"https://images.unsplash.com/photo-1549298916-b41d501d3772"},
+{name:"Women's Dress",price:3999,img:"https://images.unsplash.com/photo-1618354691373-d851c5c3a990"},
+{name:"Perfume",price:999,img:"https://images.unsplash.com/photo-1585386959984-a41552231658"},
+{name:"Formal Suit",price:5499,img:"https://images.unsplash.com/photo-1593032465171-8ef2e75d6c82"},
+{name:"Silk Saree",price:2999,img:"https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf"},
+{name:"Wedges",price:1799,img:"https://images.unsplash.com/photo-1519741497674-611481863552"},
+{name:"Hair Accessory",price:1299,img:"https://images.unsplash.com/photo-1609253404717-9c96f0d1f4a2"},
+{name:"Oud Perfume",price:1499,img:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539"},
+{name:"Fashion Bag",price:2199,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3"},
+{name:"Smart Watch",price:4999,img:"https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b"}
+];
+
+let cart=[];
+
+function loadProducts(){
+let home=document.getElementById("home");
+products.forEach((p,index)=>{
+home.innerHTML+=`
+<div class="product">
+<img src="${p.img}">
+<div class="title">${p.name}</div>
+<div class="price">₹${p.price}</div>
+<button class="cart-btn" onclick="addToCart(${index})">Add to Cart</button>
+<button class="buy-btn" onclick="buyNow(${index})">Buy Now</button>
+</div>`;
+});
+}
+
+function addToCart(index){
+cart.push(products[index]);
+alert("Added to Cart!");
+}
+
+function showCart(){
+document.getElementById("home").style.display="none";
+document.getElementById("orderPage").style.display="none";
+document.getElementById("cartPage").style.display="block";
+
+let cartPage=document.getElementById("cartItems");
+cartPage.innerHTML="";
+cart.forEach(item=>{
+cartPage.innerHTML+=`
+<div class="cart-item">
+<img src="${item.img}">
+<div>
+<h4>${item.name}</h4>
+<p>₹${item.price}</p>
+</div>
+</div>`;
+});
+}
+
+function buyNow(index){
+cart=[];
+cart.push(products[index]);
+showOrder();
+}
+
+function showOrder(){
+document.getElementById("home").style.display="none";
+document.getElementById("cartPage").style.display="none";
+document.getElementById("orderPage").style.display="block";
+}
+
+function placeOrder(){
+alert("Order Placed Successfully!");
+location.reload();
+}
+
+window.onload=loadProducts;
+</script>
+
+</div>
+
+<!-- CART PAGE -->
+<div id="cartPage">
+<h2>My Cart</h2>
+<div id="cartItems"></div>
+<button onclick="showOrder()">Proceed to Order</button>
+<button onclick="location.reload()">Continue Shopping</button>
+</div>
+
+<!-- ORDER PAGE -->
+<div id="orderPage">
+<h2>Enter Delivery Details</h2>
+<input type="text" placeholder="Full Name">
+<input type="text" placeholder="Phone Number">
+<textarea placeholder="Full Address"></textarea>
+<button onclick="placeOrder()">Place Order</button>
+</div>
+
+</body>
+</html>
